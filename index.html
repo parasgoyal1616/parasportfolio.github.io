@@ -89,6 +89,41 @@
     .project-meta h3 { font-family: "Archivo Black"; text-transform: uppercase; font-size: 1.35rem; letter-spacing: -.04em; margin: 0 0 6px; }
     .project-meta p { margin: 0; color: var(--grey); font-size: .78rem; }
     .project-link { flex: 0 0 auto; border: 1px solid var(--black); width: 38px; height: 38px; display: grid; place-items: center; font-size: 1.2rem; }
+
+    .work-intro { max-width: 720px; margin: -8px 0 34px; }
+    .work-intro-kicker { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; border-left: 4px solid var(--yellow); padding-left: 10px; }
+    .work-intro h3 { font-family: "Archivo Black"; font-size: clamp(2rem, 4vw, 3.4rem); line-height: .98; letter-spacing: -.055em; text-transform: uppercase; margin: 14px 0 10px; }
+    .work-intro h3 em { color: #777; font-style: normal; }
+    .work-intro p { max-width: 560px; color: var(--grey); font-size: .9rem; line-height: 1.7; margin: 0; }
+    .project-card { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; display: block; }
+    .project-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px; }
+    .project-card .project-visual { aspect-ratio: 1.18; }
+    .project-card .project-visual img { transition: transform .45s ease; }
+    .project-card:hover .project-visual img { transform: scale(1.035); }
+    .project-cta { display: flex; align-items: center; gap: 9px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .project-cta span { font-size: 1.1rem; transition: transform .2s ease; }
+    .project-card:hover .project-cta span { transform: translateX(5px); }
+    .project-cta small { margin-left: auto; color: var(--grey); font-size: .65rem; letter-spacing: .04em; }
+    .project-viewer { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 22px; }
+    .project-viewer.open { display: flex; }
+    .viewer-backdrop { position: absolute; inset: 0; background: rgba(5,10,18,.88); backdrop-filter: blur(8px); }
+    .viewer-panel { position: relative; z-index: 1; width: min(100%, 1000px); max-height: calc(100vh - 44px); overflow: auto; background: #f7f6f1; color: #111; padding: clamp(16px, 3vw, 28px); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+    .viewer-top { display: flex; justify-content: space-between; align-items: start; gap: 20px; margin-bottom: 16px; }
+    .viewer-eyebrow { font-size: .62rem; font-weight: 800; letter-spacing: .18em; color: #666; }
+    .viewer-top h3 { font-family: "Archivo Black"; font-size: clamp(1.2rem, 3vw, 2rem); text-transform: uppercase; letter-spacing: -.04em; margin: 5px 0 0; }
+    .viewer-close { border: 1px solid #111; background: transparent; width: 40px; height: 40px; font-size: 1.7rem; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+    .viewer-stage { min-height: 260px; height: min(66vh, 690px); background: #e8e6df; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .viewer-stage img { max-width: calc(100% - 100px); max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .viewer-arrow { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: var(--yellow); color: #111; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
+    .viewer-prev { left: 12px; } .viewer-next { right: 12px; }
+    .viewer-bottom { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding-top: 14px; }
+    .viewer-bottom p { margin: 0; font-size: .75rem; font-weight: 800; text-transform: uppercase; }
+    .viewer-progress { display: flex; gap: 5px; }
+    .viewer-progress button { height: 4px; flex: 1; border: 0; padding: 0; background: #c8c6bf; cursor: pointer; }
+    .viewer-progress button.active { background: #111; }
+    .viewer-hint { color: #666; font-size: .65rem; }
+    body.viewer-open { overflow: hidden; }
+
     .experience { background: var(--yellow); }
     .timeline { border-top: 2px solid var(--black); }
     .timeline-item { display: grid; grid-template-columns: .32fr 1fr .6fr; gap: 28px; padding: 25px 0; border-bottom: 1px solid rgba(17,17,17,.35); align-items: start; }
@@ -148,6 +183,15 @@
       .mini-values, .tool-grid { grid-template-columns: 1fr; }
       .project-grid { display: block; }
       .project { margin-bottom: 32px; }
+      .project-card .project-visual { aspect-ratio: 1.12; }
+      .project-viewer { padding: 8px; }
+      .viewer-panel { max-height: calc(100vh - 16px); padding: 14px; }
+      .viewer-stage { height: min(65vh, 620px); min-height: 220px; }
+      .viewer-stage img { max-width: calc(100% - 64px); }
+      .viewer-arrow { width: 34px; height: 38px; font-size: 1.2rem; }
+      .viewer-prev { left: 5px; } .viewer-next { right: 5px; }
+      .viewer-bottom { grid-template-columns: 1fr; gap: 9px; }
+      .viewer-hint { display: none; }
       .project-meta h3 { font-size: 1.15rem; }
       .timeline-item { grid-template-columns: 1fr; gap: 10px; }
       .timeline-item .org { grid-column: auto; }
@@ -220,84 +264,108 @@
           <div><div class="eyebrow">02 / A selection of projects</div><h2 class="display">Selected<br>works.</h2></div>
           <p class="section-intro">A growing collection of social media creatives, institutional design, editorial layouts, event graphics and digital content.</p>
         </div>
+
+        <div class="work-intro">
+          <span class="work-intro-kicker">THE WORK, IN SERIES</span>
+          <h3>One project. <em>More to explore.</em></h3>
+          <p>Choose a project to open the complete set of graphics. Browse through each design using the arrows or by swiping.</p>
+        </div>
         <div class="filters" role="group" aria-label="Filter projects">
-          <button class="filter active" data-filter="all">All work</button>
+          <button class="filter active" data-filter="all">All projects</button>
+          <button class="filter" data-filter="campaign">Campaigns</button>
           <button class="filter" data-filter="leo">Leo Club</button>
-          <button class="filter" data-filter="uips">UIPS designs</button>
-          <button class="filter" data-filter="conference">Conference</button>
-          <button class="filter" data-filter="tcc">TCC · DPDP Series</button>
-          <button class="filter" data-filter="blinkit">Blinkit Case Study</button>
+          <button class="filter" data-filter="academic">Academic</button>
         </div>
         <div class="project-grid">
-          <article class="project" data-category="leo">
-            <div class="project-visual"><span class="number">01</span><img src="images/leo_eye_awareness.png" alt="Leo Club eye health awareness creative"></div>
-            <div class="project-meta"><div><h3>Eye Health Awareness</h3><p>Leo Club · Social media creative</p></div><a class="project-link" href="images/leo_eye_awareness.png" target="_blank" aria-label="View eye health awareness design">↗</a></div>
+          <article class="project" data-category="campaign" data-project="blinkit">
+            <button class="project-card" type="button" aria-label="Explore Blinkit DPDP case study, 4 designs">
+              <div class="project-visual"><span class="number">01 · 04 DESIGNS</span><img src="images/blinkit_case_01.png" alt="Blinkit DPDP case study cover"></div>
+              <div class="project-meta"><div><h3>Blinkit — DPDP Case Study</h3><p>Privacy gaps, compliance expectations and recommendations</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>4 graphics</small></span>
+            </button>
           </article>
-          <article class="project" data-category="leo">
-            <div class="project-visual"><span class="number">02</span><img src="images/leo_vision_week.png" alt="Leo Club Vision Week campaign design"></div>
-            <div class="project-meta"><div><h3>Vision Week</h3><p>Leo Club · Awareness campaign</p></div><a class="project-link" href="images/leo_vision_week.png" target="_blank" aria-label="View Vision Week design">↗</a></div>
+          <article class="project" data-category="campaign" data-project="dpdp">
+            <button class="project-card" type="button" aria-label="Explore TCC DPDP awareness series, 7 designs">
+              <div class="project-visual"><span class="number">02 · 07 DESIGNS</span><img src="images/tcc_dpdp_01.png" alt="The Collective Counsel DPDP Act awareness series cover"></div>
+              <div class="project-meta"><div><h3>TCC — DPDP Awareness Series</h3><p>The Collective Counsel · Digital personal data protection</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>7 graphics</small></span>
+            </button>
           </article>
-          <article class="project" data-category="leo">
-            <div class="project-visual"><span class="number">03</span><img src="images/leo_di_gedi.png" alt="Leo Club Di Gedi social media graphic"></div>
-            <div class="project-meta"><div><h3>Leo Di Gedi</h3><p>Leo Club · Event promotion</p></div><a class="project-link" href="images/leo_di_gedi.png" target="_blank" aria-label="View Leo Di Gedi design">↗</a></div>
+          <article class="project" data-category="leo" data-project="pickleball">
+            <button class="project-card" type="button" aria-label="Explore Pickleball Fellowship, 3 designs">
+              <div class="project-visual"><span class="number">03 · 03 DESIGNS</span><img src="images/pickleball_fellowship.png" alt="Pickleball Fellowship event creative"></div>
+              <div class="project-meta"><div><h3>Pickleball Fellowship</h3><p>Leo Club · Sports, community and event creatives</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>3 graphics</small></span>
+            </button>
           </article>
-          <article class="project" data-category="leo">
-            <div class="project-visual"><span class="number">04</span><img src="images/leo_orientation.png" alt="Leo Club orientation ceremony collage"></div>
-            <div class="project-meta"><div><h3>New Chapter of Leoism</h3><p>Leo Club · Event recap</p></div><a class="project-link" href="images/leo_orientation.png" target="_blank" aria-label="View Leo Club orientation design">↗</a></div>
+          <article class="project" data-category="leo" data-project="leoism">
+            <button class="project-card" type="button" aria-label="Explore New Chapter of Leoism, 2 designs">
+              <div class="project-visual"><span class="number">04 · 02 DESIGNS</span><img src="images/leo_orientation.png" alt="New Chapter of Leoism orientation ceremony design"></div>
+              <div class="project-meta"><div><h3>New Chapter of Leoism</h3><p>Leo Club · Orientation and event recap</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>2 graphics</small></span>
+            </button>
           </article>
-          <article class="project" data-category="leo">
-            <div class="project-visual"><span class="number">05</span><img src="images/leo_peace_poster.png" alt="Lions International Peace Poster 2026 to 2027 design"></div>
-            <div class="project-meta"><div><h3>Peace Poster 2026 to 2027</h3><p>Leo Club · Campaign design</p></div><a class="project-link" href="images/leo_peace_poster.png" target="_blank" aria-label="View Peace Poster design">↗</a></div>
+          <article class="project" data-category="leo" data-project="peace">
+            <button class="project-card" type="button" aria-label="Explore Peace Poster campaign, 3 designs">
+              <div class="project-visual"><span class="number">05 · 03 DESIGNS</span><img src="images/leo_peace_poster.png" alt="Lions International Peace Poster campaign design"></div>
+              <div class="project-meta"><div><h3>Peace Poster Campaign</h3><p>Leo Club · Lions International awareness campaign</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>3 graphics</small></span>
+            </button>
           </article>
-          <article class="project" data-category="uips">
-            <div class="project-visual"><span class="number">07</span><img src="images/uips_world_pharmacist_day.png" alt="World Pharmacist Day 2026 congratulations design"></div>
-            <div class="project-meta"><div><h3>World Pharmacist Day 2026</h3><p>UIPS · Achievement announcement</p></div><a class="project-link" href="images/uips_world_pharmacist_day.png" target="_blank" aria-label="View World Pharmacist Day design">↗</a></div>
+          <article class="project" data-category="leo" data-project="eye">
+            <button class="project-card" type="button" aria-label="Explore Eye Health Awareness, 1 design">
+              <div class="project-visual"><span class="number">06 · 01 DESIGN</span><img src="images/leo_eye_awareness.png" alt="Leo Club eye health awareness creative"></div>
+              <div class="project-meta"><div><h3>Eye Health Awareness</h3><p>Leo Club · Social media creative</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>1 graphic</small></span>
+            </button>
           </article>
-          <article class="project" data-category="conference">
-            <div class="project-visual"><span class="number">09</span><img src="images/conference_poster.png" alt="BioHybrid Neural Processor scientific conference poster"></div>
-            <div class="project-meta"><div><h3>BioHybrid Neural Processor</h3><p>Scientific conference poster · Research communication</p></div><a class="project-link" href="images/conference_poster.png" target="_blank" aria-label="View conference poster">↗</a></div>
+          <article class="project" data-category="leo" data-project="vision">
+            <button class="project-card" type="button" aria-label="Explore Vision Week, 1 design">
+              <div class="project-visual"><span class="number">07 · 01 DESIGN</span><img src="images/leo_vision_week.png" alt="Leo Club Vision Week campaign design"></div>
+              <div class="project-meta"><div><h3>Vision Week</h3><p>Leo Club · Awareness campaign</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>1 graphic</small></span>
+            </button>
           </article>
-
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 01/07</span><img src="images/tcc_dpdp_01.png" alt="DPDP Act 2023 – Introduction – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>DPDP Act 2023 – Introduction</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_01.png" target="_blank" rel="noreferrer" aria-label="View DPDP Act 2023 – Introduction design">↗</a></div>
+          <article class="project" data-category="leo" data-project="gedi">
+            <button class="project-card" type="button" aria-label="Explore Leo Di Gedi, 1 design">
+              <div class="project-visual"><span class="number">08 · 01 DESIGN</span><img src="images/leo_di_gedi.png" alt="Leo Club Di Gedi social media graphic"></div>
+              <div class="project-meta"><div><h3>Leo Di Gedi</h3><p>Leo Club · Event promotion</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>1 graphic</small></span>
+            </button>
           </article>
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 02/07</span><img src="images/tcc_dpdp_02.png" alt="What If Your Data Is Misused? – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>What If Your Data Is Misused?</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_02.png" target="_blank" rel="noreferrer" aria-label="View What If Your Data Is Misused? design">↗</a></div>
+          <article class="project" data-category="academic" data-project="pharmacist">
+            <button class="project-card" type="button" aria-label="Explore World Pharmacist Day, 1 design">
+              <div class="project-visual"><span class="number">09 · 01 DESIGN</span><img src="images/uips_world_pharmacist_day.png" alt="World Pharmacist Day 2026 design"></div>
+              <div class="project-meta"><div><h3>World Pharmacist Day 2026</h3><p>UIPS · Achievement announcement</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>1 graphic</small></span>
+            </button>
           </article>
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 03/07</span><img src="images/tcc_dpdp_03.png" alt="Who Handles Your Data? – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>Who Handles Your Data?</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_03.png" target="_blank" rel="noreferrer" aria-label="View Who Handles Your Data? design">↗</a></div>
+          <article class="project" data-category="academic" data-project="biohybrid">
+            <button class="project-card" type="button" aria-label="Explore BioHybrid Neural Processor, 1 design">
+              <div class="project-visual"><span class="number">10 · 01 DESIGN</span><img src="images/conference_poster.png" alt="BioHybrid Neural Processor scientific conference poster"></div>
+              <div class="project-meta"><div><h3>BioHybrid Neural Processor</h3><p>Scientific conference poster · Research communication</p></div><span class="project-link" aria-hidden="true">↗</span></div>
+              <span class="project-cta">Explore project <span>→</span> <small>1 graphic</small></span>
+            </button>
           </article>
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 04/07</span><img src="images/tcc_dpdp_04.png" alt="Did You Really Consent to It? – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>Did You Really Consent to It?</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_04.png" target="_blank" rel="noreferrer" aria-label="View Did You Really Consent to It? design">↗</a></div>
-          </article>
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 05/07</span><img src="images/tcc_dpdp_05.png" alt="Your Data, Your Rights – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>Your Data, Your Rights</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_05.png" target="_blank" rel="noreferrer" aria-label="View Your Data, Your Rights design">↗</a></div>
-          </article>
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 06/07</span><img src="images/tcc_dpdp_06.png" alt="Enforcement & Penalties – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>Enforcement & Penalties</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_06.png" target="_blank" rel="noreferrer" aria-label="View Enforcement & Penalties design">↗</a></div>
-          </article>
-          <article class="project" data-category="tcc">
-            <div class="project-visual portrait"><span class="number">TCC · 07/07</span><img src="images/tcc_dpdp_07.png" alt="A Safer Digital India – The Collective Counsel DPDP awareness series"></div>
-            <div class="project-meta"><div><h3>A Safer Digital India</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_07.png" target="_blank" rel="noreferrer" aria-label="View A Safer Digital India design">↗</a></div>
-          </article>
-          <article class="project" data-category="blinkit">
-            <div class="project-visual portrait"><span class="number">BLINKIT · 01/03</span><img src="images/blinkit_case_01.png" alt="A 10-Minute Grocery Run – Blinkit DPDP compliance case study graphic"></div>
-            <div class="project-meta"><div><h3>A 10-Minute Grocery Run</h3><p>Blinkit · DPDP compliance case study</p></div><a class="project-link" href="images/blinkit_case_01.png" target="_blank" rel="noreferrer" aria-label="View A 10-Minute Grocery Run design">↗</a></div>
-          </article>
-          <article class="project" data-category="blinkit">
-            <div class="project-visual portrait"><span class="number">BLINKIT · 02/03</span><img src="images/blinkit_case_03.png" alt="What the DPDP Act Expects – Blinkit DPDP compliance case study graphic"></div>
-            <div class="project-meta"><div><h3>What the DPDP Act Expects</h3><p>Blinkit · DPDP compliance case study</p></div><a class="project-link" href="images/blinkit_case_03.png" target="_blank" rel="noreferrer" aria-label="View What the DPDP Act Expects design">↗</a></div>
-          </article>
-          <article class="project" data-category="blinkit">
-            <div class="project-visual portrait"><span class="number">BLINKIT · 03/03</span><img src="images/blinkit_case_04.png" alt="TCC – Your Partner for DPDP Compliance – Blinkit DPDP compliance case study graphic"></div>
-            <div class="project-meta"><div><h3>TCC – Your Partner for DPDP Compliance</h3><p>Blinkit · DPDP compliance case study</p></div><a class="project-link" href="images/blinkit_case_04.png" target="_blank" rel="noreferrer" aria-label="View TCC – Your Partner for DPDP Compliance design">↗</a></div>
-          </article>
+        </div>
+        <div class="project-viewer" id="projectViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+          <div class="viewer-backdrop" data-close-viewer></div>
+          <div class="viewer-panel">
+            <div class="viewer-top">
+              <div><span class="viewer-eyebrow">PROJECT VIEWER</span><h3 id="viewerTitle">Project title</h3></div>
+              <button class="viewer-close" type="button" aria-label="Close project viewer" data-close-viewer>×</button>
+            </div>
+            <div class="viewer-stage">
+              <button class="viewer-arrow viewer-prev" type="button" aria-label="Previous design">←</button>
+              <img id="viewerImage" src="" alt="">
+              <button class="viewer-arrow viewer-next" type="button" aria-label="Next design">→</button>
+            </div>
+            <div class="viewer-bottom">
+              <p id="viewerCaption">Design 1 of 1</p>
+              <div class="viewer-progress" id="viewerProgress"></div>
+              <span class="viewer-hint">Use arrows or swipe to browse</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -363,6 +431,7 @@
     toggle.addEventListener('click', () => nav.classList.toggle('open'));
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
+
     document.querySelectorAll('.filter').forEach(button => {
       button.addEventListener('click', () => {
         document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
@@ -373,6 +442,125 @@
         });
       });
     });
+
+    const projectSets = {
+      blinkit: {
+        title: 'Blinkit — DPDP Case Study',
+        images: [
+          ['images/blinkit_case_01.png', 'A 10-minute grocery run — data shared during an order'],
+          ['images/blinkit_case_02.png', 'Key privacy gaps in Blinkit’s disclosures'],
+          ['images/blinkit_case_03.png', 'What the DPDP Act expects'],
+          ['images/blinkit_case_04.png', 'TCC — your partner for DPDP compliance']
+        ]
+      },
+      dpdp: {
+        title: 'TCC — DPDP Awareness Series',
+        images: [
+          ['images/tcc_dpdp_01.png', 'DPDP Act, 2023 — introduction'],
+          ['images/tcc_dpdp_02.png', 'What if your data is misused?'],
+          ['images/tcc_dpdp_03.png', 'Who handles your data?'],
+          ['images/tcc_dpdp_04.png', 'Did you really consent to it?'],
+          ['images/tcc_dpdp_05.png', 'Your data, your rights'],
+          ['images/tcc_dpdp_06.png', 'Enforcement and penalties'],
+          ['images/tcc_dpdp_07.png', 'A safer digital India with the DPDP Act']
+        ]
+      },
+      pickleball: {
+        title: 'Pickleball Fellowship',
+        images: [
+          ['images/pickleball_fellowship.png', 'Pickleball Fellowship — Play. Connect. Rally.'],
+          ['images/pickleball_court_clash.png', 'Court Clash Cup 2026'],
+          ['images/pickleball_playoffs.png', 'Pickleball Playoffs — Club Canopy']
+        ]
+      },
+      leoism: {
+        title: 'New Chapter of Leoism',
+        images: [
+          ['images/leo_orientation.png', 'New Chapter of Leoism — Orientation Ceremony'],
+          ['images/leo_orientation_02.png', 'New Chapter of Leoism — event moments']
+        ]
+      },
+      peace: {
+        title: 'Peace Poster Campaign',
+        images: [
+          ['images/leo_peace_poster.png', 'Lions International Peace Contest'],
+          ['images/peace_poster_02.png', 'Peace Essay — campaign activity'],
+          ['images/peace_poster_03.png', 'Peace Essay — outreach and participation']
+        ]
+      },
+      eye: { title: 'Eye Health Awareness', images: [['images/leo_eye_awareness.png', 'Eye Health Awareness']] },
+      vision: { title: 'Vision Week', images: [['images/leo_vision_week.png', 'Vision Week campaign']] },
+      gedi: { title: 'Leo Di Gedi', images: [['images/leo_di_gedi.png', 'Leo Di Gedi event creative']] },
+      pharmacist: { title: 'World Pharmacist Day 2026', images: [['images/uips_world_pharmacist_day.png', 'World Pharmacist Day 2026']] },
+      biohybrid: { title: 'BioHybrid Neural Processor', images: [['images/conference_poster.png', 'BioHybrid Neural Processor scientific conference poster']] }
+    };
+
+    const viewer = document.getElementById('projectViewer');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const viewerImage = document.getElementById('viewerImage');
+    const viewerCaption = document.getElementById('viewerCaption');
+    const viewerProgress = document.getElementById('viewerProgress');
+    let activeSet = null;
+    let activeIndex = 0;
+    let touchStartX = 0;
+
+    function showProjectImage() {
+      const item = activeSet.images[activeIndex];
+      viewerImage.src = item[0];
+      viewerImage.alt = item[1];
+      viewerCaption.textContent = `Design ${activeIndex + 1} of ${activeSet.images.length} — ${item[1]}`;
+      viewerProgress.innerHTML = '';
+      activeSet.images.forEach((image, index) => {
+        const marker = document.createElement('button');
+        marker.type = 'button';
+        marker.className = index === activeIndex ? 'active' : '';
+        marker.setAttribute('aria-label', `View design ${index + 1}`);
+        marker.addEventListener('click', () => { activeIndex = index; showProjectImage(); });
+        viewerProgress.appendChild(marker);
+      });
+    }
+
+    function openProject(key) {
+      activeSet = projectSets[key];
+      activeIndex = 0;
+      viewerTitle.textContent = activeSet.title;
+      showProjectImage();
+      viewer.classList.add('open');
+      viewer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('viewer-open');
+      document.querySelector('.viewer-close').focus();
+    }
+    function closeProject() {
+      viewer.classList.remove('open');
+      viewer.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('viewer-open');
+      viewerImage.src = '';
+    }
+    function moveProject(step) {
+      if (!activeSet) return;
+      activeIndex = (activeIndex + step + activeSet.images.length) % activeSet.images.length;
+      showProjectImage();
+    }
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', () => openProject(card.closest('.project').dataset.project));
+    });
+    document.querySelector('.viewer-prev').addEventListener('click', () => moveProject(-1));
+    document.querySelector('.viewer-next').addEventListener('click', () => moveProject(1));
+    viewer.querySelectorAll('[data-close-viewer]').forEach(el => el.addEventListener('click', closeProject));
+    document.addEventListener('keydown', event => {
+      if (!viewer.classList.contains('open')) return;
+      if (event.key === 'Escape') closeProject();
+      if (event.key === 'ArrowLeft') moveProject(-1);
+      if (event.key === 'ArrowRight') moveProject(1);
+    });
+    viewer.querySelector('.viewer-stage').addEventListener('touchstart', event => {
+      touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+    viewer.querySelector('.viewer-stage').addEventListener('touchend', event => {
+      const delta = event.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(delta) > 45) moveProject(delta < 0 ? 1 : -1);
+    }, { passive: true });
 
     document.getElementById('contactForm').addEventListener('submit', (event) => {
       event.preventDefault();
