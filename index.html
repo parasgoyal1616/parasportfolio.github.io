@@ -81,6 +81,8 @@
     .project:nth-child(even) .project-visual { background: #e8e6df; }
     .project:nth-child(3n) .project-visual { background: #d9e2df; }
     .project-visual img, .project-visual video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-visual.portrait { aspect-ratio: 0.914; background: #fff; }
+    .project-visual.portrait img { object-fit: contain; background: #fff; }
     .placeholder-label { font-family: "Archivo Black"; text-transform: uppercase; text-align: center; font-size: clamp(1.4rem, 3vw, 3.1rem); line-height: .95; padding: 20px; letter-spacing: -.06em; }
     .project-visual .number { position: absolute; top: 14px; left: 14px; background: var(--black); color: white; padding: 7px 9px; font-size: .65rem; font-weight: 800; }
     .project-meta { display: flex; justify-content: space-between; align-items: start; gap: 18px; padding: 16px 0 0; }
@@ -184,7 +186,6 @@
           <div class="portrait-placeholder">
             <img src="images/portrait.jpg" alt="Portrait of Paras Goyal" />
           </div>
-          <div class="floating-note">Selected works<br>2024 to 2026</div>
         </div>
       </div>
       <div class="hero-index">PORTFOLIO / 001 · 2026</div>
@@ -224,6 +225,8 @@
           <button class="filter" data-filter="leo">Leo Club</button>
           <button class="filter" data-filter="uips">UIPS designs</button>
           <button class="filter" data-filter="conference">Conference</button>
+          <button class="filter" data-filter="tcc">TCC · DPDP Series</button>
+          <button class="filter" data-filter="blinkit">Blinkit Case Study</button>
         </div>
         <div class="project-grid">
           <article class="project" data-category="leo">
@@ -247,20 +250,53 @@
             <div class="project-meta"><div><h3>Peace Poster 2026 to 2027</h3><p>Leo Club · Campaign design</p></div><a class="project-link" href="images/leo_peace_poster.png" target="_blank" aria-label="View Peace Poster design">↗</a></div>
           </article>
           <article class="project" data-category="uips">
-            <div class="project-visual"><span class="number">06</span><img src="images/uips_alumni_reunion.png" alt="UIPS Alumni Reunion poster design"></div>
-            <div class="project-meta"><div><h3>Alumni Reunion</h3><p>UIPS · Institutional design</p></div><a class="project-link" href="images/uips_alumni_reunion.png" target="_blank" aria-label="View Alumni Reunion design">↗</a></div>
-          </article>
-          <article class="project" data-category="uips">
             <div class="project-visual"><span class="number">07</span><img src="images/uips_world_pharmacist_day.png" alt="World Pharmacist Day 2026 congratulations design"></div>
             <div class="project-meta"><div><h3>World Pharmacist Day 2026</h3><p>UIPS · Achievement announcement</p></div><a class="project-link" href="images/uips_world_pharmacist_day.png" target="_blank" aria-label="View World Pharmacist Day design">↗</a></div>
-          </article>
-          <article class="project" data-category="uips">
-            <div class="project-visual"><span class="number">08</span><img src="images/uips_chascon.png" alt="CHASCON 2025 academic conference announcement design"></div>
-            <div class="project-meta"><div><h3>CHASCON 2025</h3><p>UIPS · Academic event communication</p></div><a class="project-link" href="images/uips_chascon.png" target="_blank" aria-label="View CHASCON design">↗</a></div>
           </article>
           <article class="project" data-category="conference">
             <div class="project-visual"><span class="number">09</span><img src="images/conference_poster.png" alt="BioHybrid Neural Processor scientific conference poster"></div>
             <div class="project-meta"><div><h3>BioHybrid Neural Processor</h3><p>Scientific conference poster · Research communication</p></div><a class="project-link" href="images/conference_poster.png" target="_blank" aria-label="View conference poster">↗</a></div>
+          </article>
+
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 01/07</span><img src="images/tcc_dpdp_01.png" alt="DPDP Act 2023 – Introduction – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>DPDP Act 2023 – Introduction</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_01.png" target="_blank" rel="noreferrer" aria-label="View DPDP Act 2023 – Introduction design">↗</a></div>
+          </article>
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 02/07</span><img src="images/tcc_dpdp_02.png" alt="What If Your Data Is Misused? – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>What If Your Data Is Misused?</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_02.png" target="_blank" rel="noreferrer" aria-label="View What If Your Data Is Misused? design">↗</a></div>
+          </article>
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 03/07</span><img src="images/tcc_dpdp_03.png" alt="Who Handles Your Data? – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>Who Handles Your Data?</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_03.png" target="_blank" rel="noreferrer" aria-label="View Who Handles Your Data? design">↗</a></div>
+          </article>
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 04/07</span><img src="images/tcc_dpdp_04.png" alt="Did You Really Consent to It? – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>Did You Really Consent to It?</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_04.png" target="_blank" rel="noreferrer" aria-label="View Did You Really Consent to It? design">↗</a></div>
+          </article>
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 05/07</span><img src="images/tcc_dpdp_05.png" alt="Your Data, Your Rights – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>Your Data, Your Rights</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_05.png" target="_blank" rel="noreferrer" aria-label="View Your Data, Your Rights design">↗</a></div>
+          </article>
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 06/07</span><img src="images/tcc_dpdp_06.png" alt="Enforcement & Penalties – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>Enforcement & Penalties</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_06.png" target="_blank" rel="noreferrer" aria-label="View Enforcement & Penalties design">↗</a></div>
+          </article>
+          <article class="project" data-category="tcc">
+            <div class="project-visual portrait"><span class="number">TCC · 07/07</span><img src="images/tcc_dpdp_07.png" alt="A Safer Digital India – The Collective Counsel DPDP awareness series"></div>
+            <div class="project-meta"><div><h3>A Safer Digital India</h3><p>The Collective Counsel · DPDP awareness series</p></div><a class="project-link" href="images/tcc_dpdp_07.png" target="_blank" rel="noreferrer" aria-label="View A Safer Digital India design">↗</a></div>
+          </article>
+          <article class="project" data-category="blinkit">
+            <div class="project-visual portrait"><span class="number">BLINKIT · 01/03</span><img src="images/blinkit_case_01.png" alt="A 10-Minute Grocery Run – Blinkit DPDP compliance case study graphic"></div>
+            <div class="project-meta"><div><h3>A 10-Minute Grocery Run</h3><p>Blinkit · DPDP compliance case study</p></div><a class="project-link" href="images/blinkit_case_01.png" target="_blank" rel="noreferrer" aria-label="View A 10-Minute Grocery Run design">↗</a></div>
+          </article>
+          <article class="project" data-category="blinkit">
+            <div class="project-visual portrait"><span class="number">BLINKIT · 02/03</span><img src="images/blinkit_case_03.png" alt="What the DPDP Act Expects – Blinkit DPDP compliance case study graphic"></div>
+            <div class="project-meta"><div><h3>What the DPDP Act Expects</h3><p>Blinkit · DPDP compliance case study</p></div><a class="project-link" href="images/blinkit_case_03.png" target="_blank" rel="noreferrer" aria-label="View What the DPDP Act Expects design">↗</a></div>
+          </article>
+          <article class="project" data-category="blinkit">
+            <div class="project-visual portrait"><span class="number">BLINKIT · 03/03</span><img src="images/blinkit_case_04.png" alt="TCC – Your Partner for DPDP Compliance – Blinkit DPDP compliance case study graphic"></div>
+            <div class="project-meta"><div><h3>TCC – Your Partner for DPDP Compliance</h3><p>Blinkit · DPDP compliance case study</p></div><a class="project-link" href="images/blinkit_case_04.png" target="_blank" rel="noreferrer" aria-label="View TCC – Your Partner for DPDP Compliance design">↗</a></div>
           </article>
         </div>
       </div>
